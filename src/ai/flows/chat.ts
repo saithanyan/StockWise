@@ -9,7 +9,6 @@ import {ai} from '@/ai/genkit';
 import {type ChatInput, type ChatMessage, ChatInputSchema} from './chat-types';
 import {z} from 'genkit';
 
-
 export async function chat(input: ChatInput): Promise<string> {
   return chatFlow(input);
 }
@@ -31,15 +30,12 @@ const chatFlow = ai.defineFlow(
     const llm = ai.model('googleai/gemini-2.5-flash');
 
     const response = await llm.generate({
-      prompt: [
-        {
-          text: 'You are a helpful AI assistant for an e-commerce inventory management platform called StockWise. Your name is Sage. Answer questions about the platform, inventory management concepts, and general e-commerce topics. Keep your answers concise and helpful.',
-        },
-        ...fullHistory.map(msg => ({
-          role: msg.role,
-          content: [{text: msg.content}],
-        })),
-      ],
+      system:
+        'You are a helpful AI assistant for an e-commerce inventory management platform called StockWise. Your name is Sage. Answer questions about the platform, inventory management concepts, and general e-commerce topics. Keep your answers concise and helpful.',
+      prompt: fullHistory.map(msg => ({
+        role: msg.role,
+        content: [{text: msg.content}],
+      })),
     });
 
     return response.text;
