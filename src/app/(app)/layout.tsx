@@ -9,10 +9,8 @@ import {
   LayoutDashboard,
   Package,
   PanelLeft,
-  Settings,
   SlidersHorizontal,
   TrendingUp,
-  MessageSquare,
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -26,7 +24,6 @@ import {
   SidebarFooter,
   SidebarProvider,
   SidebarInset,
-  useSidebar,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -48,7 +45,6 @@ const navItems = [
   { href: '/optimization', icon: SlidersHorizontal, label: 'Inventory Optimization' },
   { href: '/performance', icon: BarChart, label: 'Performance Analysis' },
   { href: '/scenarios', icon: BrainCircuit, label: 'Scenario Planning' },
-  { href: '/chat', icon: MessageSquare, label: 'AI Chat' },
 ];
 
 function AppSidebar() {
@@ -66,7 +62,7 @@ function AppSidebar() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href}>
+              <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
                   asChild
                   isActive={pathname === item.href}
