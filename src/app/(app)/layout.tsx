@@ -24,6 +24,7 @@ import {
   SidebarFooter,
   SidebarProvider,
   SidebarInset,
+  SidebarRail,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -52,6 +53,7 @@ function AppSidebar() {
 
   return (
     <Sidebar>
+       <SidebarRail />
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-2">
           <Logo className="w-8 h-8 text-primary" />

@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { DollarSign, Package, CircleAlert, Trophy, TrendingUp } from 'lucide-react';
+import { DollarSign, Package, CircleAlert, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { SalesChart } from './sales-chart';
 
@@ -108,7 +108,7 @@ export default function DashboardPage() {
          <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Top Selling Product</CardTitle>
-            <Trophy className="h-4 w-4 text-muted-foreground" />
+            <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold truncate">{topSellingProduct?.name}</div>
@@ -174,5 +174,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
