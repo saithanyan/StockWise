@@ -12,6 +12,7 @@ import {
   Settings,
   SlidersHorizontal,
   TrendingUp,
+  MessageSquare,
 } from 'lucide-react';
 import Image from 'next/image';
 
@@ -47,6 +48,7 @@ const navItems = [
   { href: '/optimization', icon: SlidersHorizontal, label: 'Inventory Optimization' },
   { href: '/performance', icon: BarChart, label: 'Performance Analysis' },
   { href: '/scenarios', icon: BrainCircuit, label: 'Scenario Planning' },
+  { href: '/chat', icon: MessageSquare, label: 'AI Chat' },
 ];
 
 function AppSidebar() {
