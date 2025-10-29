@@ -1,1 +1,7 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/scenario-planning.ts';
+import '@/ai/flows/inventory-optimization.ts';
+import '@/ai/flows/demand-forecasting.ts';
+import '@/ai/flows/product-performance-analysis.ts';
