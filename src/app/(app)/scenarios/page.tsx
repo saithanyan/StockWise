@@ -35,6 +35,8 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ScenarioChart } from './scenario-chart';
+
 
 const formSchema = z.object({
   productName: z.string().min(1, 'Please select a product.'),
@@ -62,6 +64,15 @@ export default function ScenarioPlanningPage() {
     },
   });
 
+  const selectedProductName = form.watch('productName');
+  
+  const currentStock = React.useMemo(() => {
+    if (!selectedProductName) return 0;
+    const product = products.find(p => p.name === selectedProductName);
+    return product?.stock ?? 0;
+  }, [selectedProductName]);
+
+
   async function onSubmit(data: FormData) {
     setIsLoading(true);
     setResult(null);
@@ -79,6 +90,7 @@ export default function ScenarioPlanningPage() {
         productName: data.productName,
         historicalSalesData,
         demandScenario: data.demandScenario,
+        currentStock: selectedProduct.stock
       });
 
       setResult(response);
@@ -135,6 +147,9 @@ export default function ScenarioPlanningPage() {
                     </FormItem>
                   )}
                 />
+                 {selectedProductName && (
+                  <p className="text-sm">Current Stock: <span className="font-semibold">{currentStock} units</span></p>
+                 )}
                 <FormField
                   control={form.control}
                   name="demandScenario"
@@ -179,24 +194,29 @@ export default function ScenarioPlanningPage() {
           </CardHeader>
           <CardContent>
             {isLoading ? (
-              <div className="space-y-6">
-                <div>
-                  <Skeleton className="h-5 w-1/3 mb-2" />
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-4/5" />
+              <div className="space-y-4">
+                <Skeleton className="h-[250px] w-full" />
+                <div className="space-y-2">
+                    <Skeleton className="h-4 w-1/3" />
+                    <Skeleton className="h-4 w-full" />
                 </div>
-                 <div>
-                  <Skeleton className="h-5 w-1/3 mb-2" />
-                  <Skeleton className="h-4 w-full" />
-                  <Skeleton className="h-4 w-3/4" />
+                 <div className="space-y-2">
+                    <Skeleton className="h-4 w-1/3" />
+                    <Skeleton className="h-4 w-4/5" />
                 </div>
               </div>
             ) : result ? (
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <div>
-                  <h3 className="text-sm font-medium text-muted-foreground">Projected Inventory Levels</h3>
-                  <p className="text-sm">{result.projectedInventoryLevels}</p>
+                  <h3 className="text-sm font-medium text-muted-foreground">Projected Inventory Levels (Next 30 Days)</h3>
+                  <ScenarioChart data={result.projectedInventoryLevels} />
                 </div>
+
+                <div>
+                  <h3 className="text-sm font-medium text-muted-foreground">AI Insights</h3>
+                  <p className="text-sm">{result.insights}</p>
+                </div>
+
                 <div>
                   <h3 className="text-sm font-medium text-muted-foreground">Purchasing Recommendations</h3>
                   <p className="text-sm">{result.purchasingRecommendations}</p>
