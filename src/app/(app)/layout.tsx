@@ -7,6 +7,7 @@ import {
   BarChart,
   BrainCircuit,
   LayoutDashboard,
+  MessageCircle,
   Package,
   PanelLeft,
   SlidersHorizontal,
@@ -46,6 +47,7 @@ const navItems = [
   { href: '/optimization', icon: SlidersHorizontal, label: 'Inventory Optimization' },
   { href: '/performance', icon: BarChart, label: 'Performance Analysis' },
   { href: '/scenarios', icon: BrainCircuit, label: 'Scenario Planning' },
+  { href: '/chat', icon: MessageCircle, label: 'AI Chat' },
 ];
 
 function AppSidebar() {
