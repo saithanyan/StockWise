@@ -3,23 +3,12 @@
 /**
  * @fileOverview A simple chatbot flow.
  * - chat - A function that handles the chat conversation.
- * - ChatMessage - The type for a chat message.
  */
 
 import {ai} from '@/ai/genkit';
+import {type ChatInput, type ChatMessage, ChatInputSchema} from './chat-types';
 import {z} from 'genkit';
 
-export const ChatMessageSchema = z.object({
-  role: z.enum(['user', 'model']),
-  content: z.string(),
-});
-export type ChatMessage = z.infer<typeof ChatMessageSchema>;
-
-export const ChatInputSchema = z.object({
-  history: z.array(ChatMessageSchema),
-  message: z.string(),
-});
-export type ChatInput = z.infer<typeof ChatInputSchema>;
 
 export async function chat(input: ChatInput): Promise<string> {
   return chatFlow(input);

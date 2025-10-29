@@ -13,7 +13,8 @@ import {
 } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { chat, type ChatMessage } from '@/ai/flows/chat';
+import { chat } from '@/ai/flows/chat';
+import type { ChatMessage } from '@/ai/flows/chat-types';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
