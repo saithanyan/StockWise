@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { DollarSign, Package, AlertCircle, TrendingUp } from 'lucide-react';
+import { DollarSign, Package, AlertCircle, TrendingUp, Trophy } from 'lucide-react';
 import Link from 'next/link';
 import { SalesChart } from './sales-chart';
 
@@ -41,12 +41,24 @@ function getDashboardData() {
     .map(([date, total]) => ({ date, total }))
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 
+  const salesByProduct = sales.reduce((acc, sale) => {
+    if (!acc[sale.productId]) {
+      acc[sale.productId] = 0;
+    }
+    acc[sale.productId] += sale.quantity;
+    return acc;
+  }, {} as Record<string, number>);
+  
+  const topSellingProductId = Object.keys(salesByProduct).sort((a, b) => salesByProduct[b] - salesByProduct[a])[0];
+  const topSellingProduct = products.find(p => p.id === topSellingProductId);
+
   return {
     totalStockValue,
     lowStockItems,
     outOfStockItemsCount,
     totalRevenue,
-    chartData
+    chartData,
+    topSellingProduct
   };
 }
 
@@ -56,7 +68,8 @@ export default function DashboardPage() {
     lowStockItems,
     outOfStockItemsCount,
     totalRevenue,
-    chartData
+    chartData,
+    topSellingProduct
   } = getDashboardData();
 
   return (
@@ -94,12 +107,12 @@ export default function DashboardPage() {
         </Card>
          <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Sales Trend</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Top Selling Product</CardTitle>
+            <Trophy className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">Rising</div>
-            <p className="text-xs text-muted-foreground">+20.1% from last month (simulated)</p>
+            <div className="text-2xl font-bold truncate">{topSellingProduct?.name}</div>
+            <p className="text-xs text-muted-foreground">By units sold</p>
           </CardContent>
         </Card>
       </div>
